@@ -1,0 +1,16 @@
+[Unit]
+Description=Viewer Kiosk (Chromium fullscreen)
+After=graphical.target network-online.target
+Wants=network-online.target
+
+[Service]
+User=laurenz
+Environment=DISPLAY=:0
+Environment=XAUTHORITY=/home/laurenz/.Xauthority
+ExecStartPre=/bin/sleep 8
+ExecStart=/usr/bin/chromium-browser --start-fullscreen --noerrdialogs --disable-infobars --disable-session-crashed-bubble http://192.168.1.203:5000/dashboard
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=graphical.target

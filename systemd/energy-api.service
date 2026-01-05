@@ -1,0 +1,16 @@
+[Unit]
+Description=Energy API (Flask + SQLite) - serves data for dashboards
+After=network-online.target energy-collector.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=laurenz2
+WorkingDirectory=/home/laurenz2/Projekt
+EnvironmentFile=/home/laurenz2/Projekt/.env
+ExecStart=/usr/bin/python3 -m energyhub.api
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
